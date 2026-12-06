@@ -3,10 +3,30 @@ extends CharacterBody3D
 @onready var camera_node: Node3D = $CameraNode
 @onready var camera_3d: Camera3D = $CameraNode/Camera3D
 
+@onready var head: Node3D = $head
+@onready var cam: Camera3D = $head/Camera3D
+
+
 @export var speed = 8
 
 var boxes = []
 var BoxCount = 0
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseMotion:
+			head.rotate_y(-event.relative.x * 0.01)
+			cam.rotate_x(-event.relative.y * 0.01)
+			
+			
+			
+		
+
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector3.ZERO
@@ -35,7 +55,7 @@ func _physics_process(delta: float) -> void:
 		
 		
 	if direction != Vector3.ZERO:
-		direction = direction.normalized()
+		direction = (head.basis * direction).normalized()
 		
 	velocity.x = direction.x * speed 
 	velocity.z = direction.z * speed 
