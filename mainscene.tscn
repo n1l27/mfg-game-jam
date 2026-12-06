@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cudce7tmo6p55"]
+
+[ext_resource type="Script" uid="uid://b4wri1xma4hw5" path="res://mainscene.gd" id="1_wtdyi"]
+[ext_resource type="PackedScene" uid="uid://cbj30doao5qi6" path="res://player.tscn" id="2_xtb1e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wtdyi"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wtdyi"]
+albedo_color = Color(0.20152658, 0.20152658, 0.20152658, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+material = SubResource("StandardMaterial3D_wtdyi")
+size = Vector3(15, 1, 15)
+
+[node name="mainscene" type="Node3D" unique_id=785173375]
+script = ExtResource("1_wtdyi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1535938286]
+
+[node name="MovingFloor" type="CollisionShape3D" parent="StaticBody3D" unique_id=211013605]
+shape = SubResource("BoxShape3D_wtdyi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/MovingFloor" unique_id=482341286]
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1378352105]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -8, -3, 0)
+shape = SubResource("BoxShape3D_wtdyi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D2" unique_id=108209821]
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=2063189428]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 8, -3, 0)
+shape = SubResource("BoxShape3D_wtdyi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D3" unique_id=1652751421]
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="player" parent="StaticBody3D" unique_id=1127845495 instance=ExtResource("2_xtb1e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18393552, 1.5, 1.314105)
