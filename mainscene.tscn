@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4wri1xma4hw5" path="res://mainscene.gd" id="1_wtdyi"]
 [ext_resource type="PackedScene" uid="uid://cbj30doao5qi6" path="res://player.tscn" id="2_xtb1e"]
+[ext_resource type="PackedScene" uid="uid://f2ca1505yq4i" path="res://objects/box.tscn" id="3_dn5c8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wtdyi"]
 size = Vector3(15, 1, 15)
@@ -24,6 +25,17 @@ shape = SubResource("BoxShape3D_wtdyi")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/MovingFloor" unique_id=482341286]
 mesh = SubResource("BoxMesh_xrivr")
 
+[node name="movingboxes" type="Node3D" parent="StaticBody3D/MovingFloor" unique_id=796785657]
+
+[node name="box" parent="StaticBody3D/MovingFloor/movingboxes" unique_id=1059817880 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.258914, 1, -3.3917074)
+
+[node name="box3" parent="StaticBody3D/MovingFloor/movingboxes" unique_id=1980176507 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.741086, 1, -3.3917074)
+
+[node name="box2" parent="StaticBody3D/MovingFloor/movingboxes" unique_id=1900505541 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.403898, 1, 3.4577446)
+
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1378352105]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -8, -3, 0)
 shape = SubResource("BoxShape3D_wtdyi")
@@ -38,5 +50,53 @@ shape = SubResource("BoxShape3D_wtdyi")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D3" unique_id=1652751421]
 mesh = SubResource("BoxMesh_xrivr")
 
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1561694928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, 0)
+shape = SubResource("BoxShape3D_wtdyi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D4" unique_id=39677515]
+mesh = SubResource("BoxMesh_xrivr")
+
 [node name="player" parent="StaticBody3D" unique_id=1127845495 instance=ExtResource("2_xtb1e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18393552, 1.5, 1.314105)
+
+[node name="boxes" type="Node3D" parent="StaticBody3D" unique_id=1556133748]
+
+[node name="box4" parent="StaticBody3D/boxes" unique_id=365981287 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.403898, 5, 4.4577446)
+
+[node name="box5" parent="StaticBody3D/boxes" unique_id=55273258 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.403898, 5, -4.5422554)
+
+[node name="box6" parent="StaticBody3D/boxes" unique_id=1267932248 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.403898, 5, -1.5422554)
+
+[node name="box7" parent="StaticBody3D/boxes" unique_id=2062572783 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.403898, 5, 2.4577446)
+
+[node name="box8" parent="StaticBody3D/boxes" unique_id=211516479 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.403898, 5, -6.5422554)
+
+[node name="box9" parent="StaticBody3D/boxes" unique_id=945987865 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.403898, 5, -6.5422554)
+
+[node name="box10" parent="StaticBody3D/boxes" unique_id=1165831440 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.403898, 5, -5.5422554)
+
+[node name="box11" parent="StaticBody3D/boxes" unique_id=2029659333 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.403898, 5, -5.5422554)
+
+[node name="box12" parent="StaticBody3D/boxes" unique_id=160166310 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.403898, 6, -6.5422554)
+
+[node name="box13" parent="StaticBody3D/boxes" unique_id=924409691 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.403898, 5, -6.5422554)
+
+[node name="box14" parent="StaticBody3D/boxes" unique_id=385947470 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.403898, 5, -6.5422554)
+
+[node name="box15" parent="StaticBody3D/boxes" unique_id=1814661093 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.403898, 5, 6.4577446)
+
+[node name="box16" parent="StaticBody3D/boxes" unique_id=1863411758 instance=ExtResource("3_dn5c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.403898, 5, 6.4577446)

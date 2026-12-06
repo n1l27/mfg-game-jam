@@ -3,12 +3,22 @@ extends CharacterBody3D
 @onready var camera_node: Node3D = $CameraNode
 @onready var camera_3d: Camera3D = $CameraNode/Camera3D
 
-@export var speed = 5
+@export var speed = 8
 
+var boxes = []
+var BoxCount = 0
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector3.ZERO
 	
+	
+	for Box in range(boxes.size()):
+		var box = boxes[Box]
+		box.global_position = Vector3(self.global_position.x,self.global_position.y + 2+Box,self.global_position.z)
+		#if Box >= 0:
+		#	box.global_position = lerp(box.global_position, Vector3(self.global_position.x, self.global_position.y + 2+Box, self.global_position.z), speed * delta)
+		
+		
 	
 	
 	camera_3d.global_position = lerp(camera_3d.global_position, Vector3(camera_node.global_position.x,camera_node.global_position.y + 4.5,camera_node.global_position.z + 3.0),4 * delta)
@@ -27,14 +37,21 @@ func _physics_process(delta: float) -> void:
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
 		
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
+	velocity.x = direction.x * speed 
+	velocity.z = direction.z * speed 
 	
 	if not is_on_floor():
 		velocity.y = move_toward(velocity.y , -10 , 30 * delta)
 	else:
-		velocity.y = move_toward(velocity.y , 0 , 30 * delta)
+		velocity.y = move_toward(velocity.y , 0 , 0 * delta)
 	
 
 	
 	move_and_slide()
+
+
+func _on_box_detection_body_entered(body: Node3D) -> void:
+	var box = body.get_child(0)
+	if box.is_in_group("box"):
+		box.global_position = Vector3(global_position.x,global_position.y+2,global_position.z)
+		boxes.append(box)
