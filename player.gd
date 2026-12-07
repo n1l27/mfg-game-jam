@@ -6,11 +6,19 @@ extends CharacterBody3D
 @onready var head: Node3D = $head
 @onready var cam: Camera3D = $head/Camera3D
 
+@onready var ray_cast_3d: RayCast3D = $head/Camera3D/RayCast3D
+
 const PHYSICS_BOX = preload("uid://di5krlfgcd8ui")
 
 @onready var mainscene: Node3D = $".."
 
-@export var speed = 4
+@export var speed = 10
+
+@onready var cargo_static_body_3d: StaticBody3D = $"../CargoStaticBody3D"
+
+var carrying = false
+
+var CarryObject = []
 
 var boxes = []
 var BoxCount = 0
@@ -53,6 +61,28 @@ func _physics_process(delta: float) -> void:
 	camera_3d.global_position = lerp(camera_3d.global_position, Vector3(camera_node.global_position.x,camera_node.global_position.y + 4.5,camera_node.global_position.z + 3.0),4 * delta)
 	
 	
+	if Input.is_action_just_pressed("click"):
+		if CarryObject.size() > 0:
+			if carrying == true:
+				var cargo = CarryObject[0]
+				cargo.reparent(cargo_static_body_3d)
+				CarryObject = []
+				carrying = false
+		if ray_cast_3d.is_colliding():
+			if carrying == false:
+				if ray_cast_3d.get_collider().is_in_group("cargo"):
+					carrying = true
+					print("this is cargo") # godot documentation
+					var target = ray_cast_3d.get_collider() # A CollisionObject3D.
+					var shape_id = ray_cast_3d.get_collider_shape() # The shape index in the collider.
+					var owner_id = target.shape_find_owner(shape_id) # The owner ID in the collider.
+					var cargo = target.shape_owner_get_owner(owner_id)
+					cargo.reparent(self)
+					CarryObject.append(cargo)
+						
+					
+					
+		
 	
 	if Input.is_action_pressed("right"):
 		direction.x += 1
@@ -102,5 +132,5 @@ func _on_box_detection_body_entered(body: Node3D) -> void:
 		if boxes.size() > 1:
 			return
 		#speed += 2
-		box.global_position = Vector3(global_position.x,global_position.y+2,global_position.z)
-		boxes.append(box)
+		##box.global_position = Vector3(global_position.x,global_position.y+2,global_position.z)
+		##boxes.append(box)
