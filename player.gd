@@ -6,8 +6,11 @@ extends CharacterBody3D
 @onready var head: Node3D = $head
 @onready var cam: Camera3D = $head/Camera3D
 
+const PHYSICS_BOX = preload("uid://di5krlfgcd8ui")
 
-@export var speed = 8
+@onready var mainscene: Node3D = $".."
+
+@export var speed = 4
 
 var boxes = []
 var BoxCount = 0
@@ -27,8 +30,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 		
 
+var directionn = Vector3.ZERO
+
 
 func _physics_process(delta: float) -> void:
+	global_rotation.x = 0
+	global_rotation.y = 0
+	global_rotation.z = 0
+
 	var direction = Vector3.ZERO
 	
 	
@@ -44,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	camera_3d.global_position = lerp(camera_3d.global_position, Vector3(camera_node.global_position.x,camera_node.global_position.y + 4.5,camera_node.global_position.z + 3.0),4 * delta)
 	
 	
+	
 	if Input.is_action_pressed("right"):
 		direction.x += 1
 	if Input.is_action_pressed("left"):
@@ -55,23 +65,42 @@ func _physics_process(delta: float) -> void:
 		
 		
 	if direction != Vector3.ZERO:
+
 		direction = (head.basis * direction).normalized()
+		
+		
+		
 		
 	velocity.x = direction.x * speed 
 	velocity.z = direction.z * speed 
 	
+	
+	
+	#velocity.x += direction.x * 20 * delta
+	#velocity.z += direction.z * 20 * delta
+	
+	
+	#velocity = clamp(velocity,Vector3(-10,-10,-10).normalized(),Vector3(10,10,10).normalized())
+	
 	if not is_on_floor():
 		velocity.y = move_toward(velocity.y , -10 , 30 * delta)
+		print("im not on the floor")
+			
 	else:
 		velocity.y = move_toward(velocity.y , 0 , 0 * delta)
-	
+		
+	move_and_slide()
+		
 
 	
-	move_and_slide()
+	
 
 
 func _on_box_detection_body_entered(body: Node3D) -> void:
 	var box = body.get_child(0)
 	if box.is_in_group("box"):
+		if boxes.size() > 1:
+			return
+		#speed += 2
 		box.global_position = Vector3(global_position.x,global_position.y+2,global_position.z)
 		boxes.append(box)

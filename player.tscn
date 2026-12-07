@@ -2,17 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c4lhid383ssxn" path="res://player.gd" id="1_4flbx"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4flbx"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_onrkg"]
-sky_material = SubResource("ProceduralSkyMaterial_4flbx")
-
-[sub_resource type="Environment" id="Environment_i3pqv"]
-background_mode = 2
-sky = SubResource("Sky_onrkg")
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xrivr"]
@@ -22,13 +11,6 @@ radius = 1.0
 
 [node name="player" type="CharacterBody3D" unique_id=1127845495]
 script = ExtResource("1_4flbx")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1840730055]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1540395670]
-environment = SubResource("Environment_i3pqv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1325675468]
 shape = SubResource("CapsuleShape3D_xrivr")
@@ -45,6 +27,7 @@ top_level = true
 [node name="BoxDetection" type="Area3D" parent="." unique_id=2057198838]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BoxDetection" unique_id=139469677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08968425, 0)
 shape = SubResource("SphereShape3D_4flbx")
 
 [node name="head" type="Node3D" parent="." unique_id=76727435]
@@ -52,5 +35,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44276, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=979438583]
 current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=192771054]
+target_position = Vector3(0, 0, -2)
 
 [connection signal="body_entered" from="BoxDetection" to="." method="_on_box_detection_body_entered"]
