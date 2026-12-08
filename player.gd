@@ -12,7 +12,7 @@ const PHYSICS_BOX = preload("uid://di5krlfgcd8ui")
 
 @onready var mainscene: Node3D = $".."
 
-@export var speed = 10
+@export var speed = 5
 
 @onready var cargo_static_body_3d: StaticBody3D = $"../CargoStaticBody3D"
 
@@ -128,9 +128,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_box_detection_body_entered(body: Node3D) -> void:
 	var box = body.get_child(0)
-	if box.is_in_group("box"):
-		if boxes.size() > 1:
-			return
+	#if box.is_in_group("box"):
+	#	if boxes.size() > 1:
+	#		return
 		#speed += 2
 		##box.global_position = Vector3(global_position.x,global_position.y+2,global_position.z)
 		##boxes.append(box)

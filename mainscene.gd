@@ -17,6 +17,15 @@ var rng = RandomNumberGenerator.new()
 
 const CARGO_1 = preload("uid://doejgtyxb5upw")
 
+
+func unloadplane():
+	for cargo in cargo_static_body_3d.get_children():
+		var unload = true
+		if cargo.global_position.x > -4:
+			if cargo.global_position.x < 4:
+				if cargo.global_position.z < 5:
+					cargo.queue_free()
+
 func _ready() -> void:
 	for n in 10:
 		var cargo = CARGO_1.instantiate()
@@ -29,9 +38,11 @@ func _ready() -> void:
 		
 
 func _physics_process(delta: float) -> void:
+	
 	#moving_floor.global_position.y += 2 * delta
 	
 	if Input.is_action_just_pressed("jump"):
+		unloadplane()
 		#get_tree().reload_current_scene()
 		if DoorOpen == false:
 			DoorOpen = true
