@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1hongah6p5m8"]
+
+[ext_resource type="Texture2D" uid="uid://b3n8as6sj37pr" path="res://Textures/cargo_texture.png" id="1_0dxf4"]
+
+[resource]
+albedo_texture = ExtResource("1_0dxf4")
+uv1_scale = Vector3(0.68, 0.68, 0.68)
+uv1_triplanar = true
+texture_filter = 0

@@ -25,8 +25,9 @@ func unloadplane():
 			if cargo.global_position.x < 4:
 				if cargo.global_position.z < 5:
 					cargo.queue_free()
-
-func _ready() -> void:
+					GlobalScript.AddMoney(int(10))
+					
+func reload_cargo():
 	for n in 10:
 		var cargo = CARGO_1.instantiate()
 		cargo_static_body_3d.add_child(cargo)
@@ -35,25 +36,35 @@ func _ready() -> void:
 			cargo.global_rotation.y = 0
 		else:
 			cargo.global_rotation.y = deg_to_rad(90)
-		
+	
+
+func _ready() -> void:
+	reload_cargo()
 
 func _physics_process(delta: float) -> void:
 	
 	#moving_floor.global_position.y += 2 * delta
 	
 	if Input.is_action_just_pressed("jump"):
-		unloadplane()
+		#GlobalScript.AddMoney(10)
+		
+		
 		#get_tree().reload_current_scene()
 		if DoorOpen == false:
+			unloadplane()
+			if cargo_static_body_3d.get_child_count() < 1:
+				reload_cargo()
+			#var tween = get_tree().create_tween()
+			#tween.tween_property(effect, "scale", Vector3(1,1,1), 0.4)
 			DoorOpen = true
 		else:
 			DoorOpen = false
 	
 	if DoorOpen == true:
-		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(90), 0.5 * delta)
+		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(90), 5 * delta) #0.5
 		#player.global_position.z = move_toward(player.global_position.z, player.global_position.z + 5, 3 * delta)
 	else:
-		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(0), 0.5 * delta)
+		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(0), 5 * delta)
 
 
 var count = 0

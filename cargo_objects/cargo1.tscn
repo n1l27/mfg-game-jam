@@ -5,14 +5,15 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
 size = Vector3(6, 3, 1.925)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13qdw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_msptb"]
+albedo_color = Color(0.53629935, 0.5372476, 0.5123936, 1)
 albedo_texture = ExtResource("1_aktqi")
 uv1_scale = Vector3(0.68, 0.68, 0.68)
 uv1_triplanar = true
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
-material = SubResource("StandardMaterial3D_13qdw")
+material = SubResource("StandardMaterial3D_msptb")
 size = Vector3(6, 3, 1.99)
 
 [node name="CollisionShape3D" type="CollisionShape3D" unique_id=559588634 groups=["cargo"]]

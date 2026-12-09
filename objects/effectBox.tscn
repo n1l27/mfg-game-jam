@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://btj25r1ijojs8"]
+
+[ext_resource type="Script" uid="uid://bxn56qy3ptwjd" path="res://objects/effect_box.gd" id="1_63aya"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13qdw"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.4, 0.5764706, 0.38431373, 0.19215687)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+material = SubResource("StandardMaterial3D_13qdw")
+
+[node name="effect" type="MeshInstance3D" unique_id=431294646]
+mesh = SubResource("BoxMesh_xrivr")
+script = ExtResource("1_63aya")
+
+[node name="Timer" type="Timer" parent="." unique_id=90916847]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
