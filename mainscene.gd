@@ -13,13 +13,18 @@ extends Node3D
 
 @onready var moving_wall_2: CollisionShape3D = $StaticBody3D/MovingWall2
 
-var DoorOpen = false
+
+
+var DoorOpen = true
 
 var moving = false
 
 var rng = RandomNumberGenerator.new()
 
 const CARGO_1 = preload("uid://doejgtyxb5upw")
+const CARGO_2 = preload("uid://fhuxdm86gjqj")
+
+var Cargo_Boxes = [CARGO_1,CARGO_2]
 
 
 func unloadplane():
@@ -29,11 +34,15 @@ func unloadplane():
 			if cargo.global_position.x < 4:
 				if cargo.global_position.z < 5:
 					cargo.queue_free()
-					GlobalScript.AddMoney(int(10))
+					GlobalScript.AddMoney(int(5))
+					if cargo.is_in_group("heavy"):
+						GlobalScript.AddMoney(int(5))
+					
 					
 func reload_cargo():
 	for n in 10:
-		var cargo = CARGO_1.instantiate()
+		
+		var cargo = Cargo_Boxes[randi_range(0,1)].instantiate()
 		cargo_static_body_3d.add_child(cargo)
 		cargo.global_position = Vector3(randi_range(-15, 15),2,randi_range(13, 50))
 		if randi_range(1, 2) == 1:
@@ -92,10 +101,10 @@ func _physics_process(delta: float) -> void:
 		##	DoorOpen = false
 	
 	if DoorOpen == true:
-		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(90), 0.5 * delta) #0.5
+		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(90), GlobalScript.DoorRotation * delta) #0.5
 		#player.global_position.z = move_toward(player.global_position.z, player.global_position.z + 5, 3 * delta)
 	else:
-		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(0), 0.5 * delta)
+		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(0), GlobalScript.DoorRotation * delta)
 
 
 var count = 0

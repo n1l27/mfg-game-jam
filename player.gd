@@ -33,6 +33,9 @@ const EFFECT_BOX = preload("uid://btj25r1ijojs8")
 @onready var selected_mesh: MeshInstance3D = $head/Camera3D/screen/SelectedMesh
 
 
+@onready var door_rotation_image: Sprite3D = $head/Camera3D/screen/DoorRotationImage
+@onready var door_rotation_label: Label3D = $head/Camera3D/screen/DoorRotationImage/DoorRotationLabel
+
 
 
 
@@ -40,6 +43,7 @@ const EFFECT_BOX = preload("uid://btj25r1ijojs8")
 var CanMove = true
 
 var carrying = false
+var carryingHeavy = false
 
 var CarryObject = []
 
@@ -112,6 +116,8 @@ func _physics_process(delta: float) -> void:
 	
 	label_3d.text = str("SPEED: ", GlobalScript.speed,"  ,",GlobalScript.SpeedUpgradeCost,"$")
 	wall_expansion_label_3d_2.text = str("STORAGE\nEXPANSION: ", GlobalScript.StorageUpgrade,"  ,",GlobalScript.StorageUpgradeCost,"$")
+	door_rotation_label.text = str("ROTATION\n SPEED: ", GlobalScript.DoorRotation,"  ,",GlobalScript.DoorRotationUpgradeCost,"$")
+	
 	
 	if CanMove == false:
 		speed_image.position.y = (0.611 + sin(t * 2) / 80) # make it move
@@ -125,8 +131,13 @@ func _physics_process(delta: float) -> void:
 				if GlobalScript.money >= GlobalScript.SpeedUpgradeCost:
 					GlobalScript.AddMoney(-GlobalScript.SpeedUpgradeCost)
 					GlobalScript.speed += 1
-					GlobalScript.SpeedUpgradeCost += 20
+					GlobalScript.SpeedUpgradeCost += 20 
 		elif SelectedUpgrade == 2:
+			if Input.is_action_just_pressed("click"):
+				if GlobalScript.money >= GlobalScript.DoorRotationUpgradeCost:
+					GlobalScript.AddMoney(-GlobalScript.DoorRotationUpgradeCost)
+					GlobalScript.DoorRotation += 0.25
+					GlobalScript.DoorRotationUpgradeCost += 50
 			selected_mesh.position = Vector3(0.256,0.436,-0.795) 
 		elif SelectedUpgrade == 3:
 			if Input.is_action_just_pressed("click"):
@@ -184,8 +195,13 @@ func _physics_process(delta: float) -> void:
 				
 				CarryObject = []
 				carrying = false
+				carryingHeavy = false
 				label_2.hide()
 		if ray_cast_3d.is_colliding():
+			
+			if ray_cast_3d.get_collider().is_in_group("clickable"):
+				ray_cast_3d.get_collider().click()
+			
 			if carrying == false:
 				if ray_cast_3d.get_collider().is_in_group("cargo"):
 					
@@ -210,6 +226,9 @@ func _physics_process(delta: float) -> void:
 					var tween = get_tree().create_tween()
 					tween.tween_property(effect, "scale", Vector3(1,1,1), 0.4)
 					#tween.tween_property(effect, "scale", -Vector3(6,3,2)*1.1, 0.4)
+					
+					if cargo.is_in_group("heavy"):
+						carryingHeavy = true
 					
 					#tween.tween_property(effect, "modulate", Color.GREEN, 0.8)
 					
@@ -247,8 +266,12 @@ func _physics_process(delta: float) -> void:
 		
 		
 	if CanMove == true:
-		velocity.x = direction.x * GlobalScript.speed
-		velocity.z = direction.z * GlobalScript.speed
+		if carryingHeavy == false:
+			velocity.x = direction.x * GlobalScript.speed
+			velocity.z = direction.z * GlobalScript.speed
+		else:
+			velocity.x = direction.x * GlobalScript.speed /1.8
+			velocity.z = direction.z * GlobalScript.speed /1.8
 		
 	else:
 		velocity.x = 0
@@ -281,7 +304,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_box_detection_body_entered(body: Node3D) -> void:
-	var box = body.get_child(0)
+	pass
+	#var box = body.get_child(0)
 	#if box.is_in_group("box"):
 	#	if boxes.size() > 1:
 	#		return

@@ -9,6 +9,9 @@ var SpeedUpgradeCost = 5
 var StorageUpgrade = 0
 var StorageUpgradeCost = 0
 
+var DoorRotation = 0.5
+var DoorRotationUpgradeCost = 5
+
 
 func AddMoney(amount):
 	money += amount

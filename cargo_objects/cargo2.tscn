@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://fhuxdm86gjqj"]
+
+[ext_resource type="Texture2D" uid="uid://b3n8as6sj37pr" path="res://Textures/cargo_texture.png" id="1_jc72u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+size = Vector3(6, 3, 1.925)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tc087"]
+albedo_color = Color(0.35331622, 0.35329744, 0.3341172, 1)
+albedo_texture = ExtResource("1_jc72u")
+uv1_scale = Vector3(0.68, 0.68, 0.68)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlkje"]
+material = SubResource("StandardMaterial3D_tc087")
+size = Vector3(6.01, 3, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" unique_id=559588634 groups=["cargo", "heavy"]]
+shape = SubResource("BoxShape3D_xrivr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=333052437]
+mesh = SubResource("BoxMesh_tlkje")
