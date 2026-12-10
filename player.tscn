@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cbj30doao5qi6"]
 
 [ext_resource type="Script" uid="uid://c4lhid383ssxn" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://unbwhyfk52d3" path="res://Images/sprint.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dq0j1dys2v1ec" path="res://Images/WallExpansion.png" id="3_i3pqv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -8,6 +10,32 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4flbx"]
 radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+albedo_color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+material = SubResource("StandardMaterial3D_4flbx")
+size = Vector3(1, 0.7, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3pqv"]
+material = SubResource("StandardMaterial3D_onrkg")
+size = Vector3(0.9, 0.6, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1lj4"]
+shading_mode = 0
+albedo_color = Color(0.75819176, 0.7581918, 0.75819165, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xrivr"]
+material = SubResource("StandardMaterial3D_b1lj4")
+top_radius = 0.04736328
+bottom_radius = 0.04736328
+height = 0.03060913
+radial_segments = 56
 
 [node name="player" type="CharacterBody3D" unique_id=1127845495]
 script = ExtResource("1_4flbx")
@@ -44,6 +72,61 @@ spot_angle_attenuation = 0.78458476
 [node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=192771054]
 target_position = Vector3(0, 0, -2)
 
+[node name="screen" type="Node3D" parent="head/Camera3D" unique_id=442352559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+visible = false
+
+[node name="menu" type="MeshInstance3D" parent="head/Camera3D/screen" unique_id=2029989053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42582786, -0.8484087)
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="menu2" type="MeshInstance3D" parent="head/Camera3D/screen" unique_id=1226692629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42582786, -0.84552056)
+mesh = SubResource("BoxMesh_i3pqv")
+
+[node name="SpeedImage" type="Sprite3D" parent="head/Camera3D/screen" unique_id=1717853235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3318575, 0.6113637, -0.7855224)
+pixel_size = 0.0025
+texture_filter = 0
+texture = ExtResource("2_onrkg")
+
+[node name="Label3D" type="Label3D" parent="head/Camera3D/screen/SpeedImage" unique_id=2021855489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08486143, -0.0028259158, -0.004512131)
+pixel_size = 0.002
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.86036915, 0.8603692, 0.8603692, 1)
+text = "SPEED: 5,   5$"
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="WallExpansion" type="Sprite3D" parent="head/Camera3D/screen" unique_id=1737189036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3318575, 0.2797317, -0.7855224)
+pixel_size = 0.0025
+texture_filter = 0
+texture = ExtResource("3_i3pqv")
+
+[node name="WallExpansionLabel3D2" type="Label3D" parent="head/Camera3D/screen/WallExpansion" unique_id=22921838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08486143, 0.001476407, -0.004512131)
+pixel_size = 0.002
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.86036915, 0.8603692, 0.8603692, 1)
+text = "STORAGE
+EXPANSION: 0,   5$"
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="SpeedImage3" type="Sprite3D" parent="head/Camera3D/screen" unique_id=909198755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3318575, 0.44394267, -0.7855224)
+pixel_size = 0.0025
+texture_filter = 0
+texture = ExtResource("2_onrkg")
+
+[node name="SelectedMesh" type="MeshInstance3D" parent="head/Camera3D/screen" unique_id=907131489]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.38477513, 0.2796786, -0.79457194)
+mesh = SubResource("CylinderMesh_xrivr")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1476228683]
 
 [node name="MoneyLabel" type="Label" parent="CanvasLayer" unique_id=483977745]
@@ -64,7 +147,8 @@ text = "0$"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=747136594]
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=747136594]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0

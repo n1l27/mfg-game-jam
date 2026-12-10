@@ -2,7 +2,12 @@ extends Node
 
 var money = 0
 
+var speed = 5
 
+var SpeedUpgradeCost = 5
+
+var StorageUpgrade = 0
+var StorageUpgradeCost = 0
 
 
 func AddMoney(amount):

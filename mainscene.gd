@@ -11,7 +11,11 @@ extends Node3D
 
 @onready var cargo_static_body_3d: StaticBody3D = $CargoStaticBody3D
 
-var DoorOpen = true
+@onready var moving_wall_2: CollisionShape3D = $StaticBody3D/MovingWall2
+
+var DoorOpen = false
+
+var moving = false
 
 var rng = RandomNumberGenerator.new()
 
@@ -41,30 +45,57 @@ func reload_cargo():
 func _ready() -> void:
 	reload_cargo()
 
+
+func changeRotation():
+	if DoorOpen == false:
+		unloadplane()
+		if cargo_static_body_3d.get_child_count() < 1:
+			reload_cargo()
+		#var tween = get_tree().create_tween()
+		#tween.tween_property(effect, "scale", Vector3(1,1,1), 0.4)
+		DoorOpen = true
+	else:
+		DoorOpen = false
+
+
 func _physics_process(delta: float) -> void:
+	
+	moving_wall_2.global_position = Vector3(0.0,3.0,-2.0-GlobalScript.StorageUpgrade*2)
 	
 	#moving_floor.global_position.y += 2 * delta
 	
+
+		
+	
 	if Input.is_action_just_pressed("jump"):
+		if rad_to_deg(plane_door.global_rotation.x) < 1:
+			changeRotation()
+			print("1")
+			print(plane_door.global_rotation.x)
+		if rad_to_deg(plane_door.global_rotation.x) > 89:
+			changeRotation()
+			print("2")
+			print(plane_door.global_rotation.x)
 		#GlobalScript.AddMoney(10)
 		
-		
+	
+	
 		#get_tree().reload_current_scene()
-		if DoorOpen == false:
-			unloadplane()
-			if cargo_static_body_3d.get_child_count() < 1:
-				reload_cargo()
+		##if DoorOpen == false:
+		##	unloadplane()
+		##	if cargo_static_body_3d.get_child_count() < 1:
+		##		reload_cargo()
 			#var tween = get_tree().create_tween()
 			#tween.tween_property(effect, "scale", Vector3(1,1,1), 0.4)
-			DoorOpen = true
-		else:
-			DoorOpen = false
+		##	DoorOpen = true
+		##else:
+		##	DoorOpen = false
 	
 	if DoorOpen == true:
-		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(90), 5 * delta) #0.5
+		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(90), 0.5 * delta) #0.5
 		#player.global_position.z = move_toward(player.global_position.z, player.global_position.z + 5, 3 * delta)
 	else:
-		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(0), 5 * delta)
+		plane_door.global_rotation.x = move_toward(plane_door.global_rotation.x, deg_to_rad(0), 0.5 * delta)
 
 
 var count = 0
