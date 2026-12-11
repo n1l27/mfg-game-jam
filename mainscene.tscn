@@ -1,9 +1,10 @@
 [gd_scene format=4 uid="uid://cudce7tmo6p55"]
 
 [ext_resource type="Script" uid="uid://b4wri1xma4hw5" path="res://mainscene.gd" id="1_wtdyi"]
-[ext_resource type="Texture2D" uid="uid://bsduc2g5r03nx" path="res://Textures/TEXTURE1.png" id="2_sbvtr"]
+[ext_resource type="Texture2D" uid="uid://5ursbfhvja5i" path="res://Materials/metal_plate_02_diff_4k.jpg" id="2_8bn17"]
 [ext_resource type="PackedScene" uid="uid://f2ca1505yq4i" path="res://objects/box.tscn" id="3_dn5c8"]
 [ext_resource type="PackedScene" uid="uid://cbj30doao5qi6" path="res://player.tscn" id="4_sbvtr"]
+[ext_resource type="Texture2D" uid="uid://31pcrmi5a7rv" path="res://Textures/grass_ground_diff_4k.jpg" id="5_8bn17"]
 [ext_resource type="PackedScene" uid="uid://doejgtyxb5upw" path="res://cargo_objects/cargo1.tscn" id="5_sbvtr"]
 [ext_resource type="Script" uid="uid://2kusqpy5ow1v" path="res://main_button.gd" id="6_76yo1"]
 [ext_resource type="Script" uid="uid://cx6ewjx7b01c" path="res://global_script.gd" id="6_fl65m"]
@@ -25,14 +26,14 @@ size = Vector3(7, 1, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wtdyi"]
 albedo_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
-albedo_texture = ExtResource("2_sbvtr")
+albedo_texture = ExtResource("2_8bn17")
 uv1_scale = Vector3(0.055, 0.055, 0.055)
 uv1_triplanar = true
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_5lfti"]
+[sub_resource type="BoxMesh" id="BoxMesh_jtreq"]
 material = SubResource("StandardMaterial3D_wtdyi")
-size = Vector3(7, 1, 10)
+size = Vector3(7, 1.1, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wtdyi"]
 size = Vector3(15, 1, 15)
@@ -78,7 +79,11 @@ material = SubResource("StandardMaterial3D_wtdyi")
 size = Vector3(1, 5, 15)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njqwk"]
-albedo_color = Color(0.09239707, 0.09239706, 0.09239706, 1)
+albedo_color = Color(0.28118703, 0.28118682, 0.2811867, 1)
+albedo_texture = ExtResource("2_8bn17")
+uv1_scale = Vector3(0.06, 0.06, 0.06)
+uv1_triplanar = true
+texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_b1lj4"]
 material = SubResource("StandardMaterial3D_njqwk")
@@ -86,6 +91,10 @@ size = Vector3(1, 1, 0.42919922)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbvtr"]
 albedo_color = Color(0.6489062, 0.578276, 3.85046e-07, 1)
+albedo_texture = ExtResource("2_8bn17")
+uv1_scale = Vector3(0.075, 0.075, 0.075)
+uv1_triplanar = true
+texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_1ftms"]
 material = SubResource("StandardMaterial3D_sbvtr")
@@ -103,8 +112,9 @@ size = Vector3(0.9, 0.9, 0.9)
 size = Vector3(0.9, 0.9, 0.9)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lfti"]
-albedo_color = Color(0.25240162, 0.5393024, 0, 1)
-albedo_texture = ExtResource("2_sbvtr")
+shading_mode = 2
+albedo_color = Color(0.6578805, 0.6378625, 0.6258739, 1)
+albedo_texture = ExtResource("5_8bn17")
 uv1_scale = Vector3(0.015, 0.015, 0.015)
 uv1_triplanar = true
 uv2_scale = Vector3(0.505, 0.505, 0.505)
@@ -174,6 +184,10 @@ size = Vector3(0.17, 0.175, 0.245)
 material = SubResource("StandardMaterial3D_1ftms")
 size = Vector3(0.15966797, 0.07727051, 0.18688965)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_7f2x3"]
+margin = 10.0
+size = Vector3(100, 100, 100)
+
 [node name="mainscene" type="Node3D" unique_id=785173375]
 script = ExtResource("1_wtdyi")
 
@@ -195,7 +209,7 @@ transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -0.9999988, -4.3711317e
 shape = SubResource("BoxShape3D_dn5c8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="planeDoor/StaticBody3D/MovingWall" unique_id=1879173813]
-mesh = SubResource("BoxMesh_5lfti")
+mesh = SubResource("BoxMesh_jtreq")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1535938286]
 
@@ -352,39 +366,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45)
 mesh = SubResource("BoxMesh_76yo1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1969473288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_b1lj4")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1447667118]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_1ftms")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D" unique_id=837680231]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_b1lj4")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D" unique_id=1605447610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_1ftms")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="StaticBody3D" unique_id=1045241219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_b1lj4")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="StaticBody3D" unique_id=1692371384]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_1ftms")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="StaticBody3D" unique_id=1357186298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_b1lj4")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="StaticBody3D" unique_id=654884183]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_1ftms")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="StaticBody3D" unique_id=973589462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.02603507, 5.971342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.02603507, 5.721342)
 mesh = SubResource("BoxMesh_b1lj4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=80060546]
@@ -451,7 +465,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 42)
 mesh = SubResource("BoxMesh_sbvtr")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="outside" unique_id=1110797377]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1.06, -25)
+transform = Transform3D(1, 0, 0, 0, 0.99999845, 0.0017453283, 0, -0.0017453283, 0.99999845, 2, -1.055, -25)
 mesh = SubResource("BoxMesh_sbvtr")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="outside" unique_id=1248850761]
@@ -464,7 +478,7 @@ shape = SubResource("BoxShape3D_13qdw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7)
 
 [node name="CollisionShape3D" parent="CargoStaticBody3D" unique_id=559588634 instance=ExtResource("5_sbvtr")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1, -5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 1, -5.75)
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1649824751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 5)
@@ -589,5 +603,10 @@ mesh = SubResource("BoxMesh_4p23x")
 
 [node name="GlobalScript" type="Node3D" parent="." unique_id=503224559]
 script = ExtResource("6_fl65m")
+
+[node name="CargoArea3DCheck" type="Area3D" parent="." unique_id=1241035727]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoArea3DCheck" unique_id=939693895]
+shape = SubResource("BoxShape3D_7f2x3")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -13,6 +13,7 @@ extends Node3D
 
 @onready var moving_wall_2: CollisionShape3D = $StaticBody3D/MovingWall2
 
+@onready var cargo_area_3d_check: Area3D = $CargoArea3DCheck
 
 
 var DoorOpen = true
@@ -40,11 +41,15 @@ func unloadplane():
 					
 					
 func reload_cargo():
-	for n in 10:
+	for n in 15:
 		
 		var cargo = Cargo_Boxes[randi_range(0,1)].instantiate()
+		
 		cargo_static_body_3d.add_child(cargo)
-		cargo.global_position = Vector3(randi_range(-15, 15),2,randi_range(13, 50))
+		
+		cargo.global_position = Vector3(randi_range(-15, 15),2,randi_range(15, 50))
+		
+		#cargo.global_position = Vector3(randi_range(-15, 15),2,randi_range(13, 50))
 		if randi_range(1, 2) == 1:
 			cargo.global_rotation.y = 0
 		else:
@@ -77,6 +82,8 @@ func _physics_process(delta: float) -> void:
 		
 	
 	if Input.is_action_just_pressed("jump"):
+		if player.global_position.distance_to(plane_door.global_position) > 10:
+			return
 		if rad_to_deg(plane_door.global_rotation.x) < 1:
 			changeRotation()
 			print("1")

@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://fhuxdm86gjqj"]
 
-[ext_resource type="Texture2D" uid="uid://b3n8as6sj37pr" path="res://Textures/cargo_texture.png" id="1_jc72u"]
+[ext_resource type="Texture2D" uid="uid://dhgurr5yc0022" path="res://Textures/Cargo_texture.jpg" id="1_jc72u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
 size = Vector3(6, 3, 1.925)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tc087"]
-albedo_color = Color(0.35331622, 0.35329744, 0.3341172, 1)
+albedo_color = Color(0.30111524, 0.30109566, 0.2839549, 1)
 albedo_texture = ExtResource("1_jc72u")
-uv1_scale = Vector3(0.68, 0.68, 0.68)
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+uv1_offset = Vector3(0, 0.51, 0)
 uv1_triplanar = true
 texture_filter = 0
 

@@ -17,7 +17,7 @@ const EFFECT_BOX = preload("uid://btj25r1ijojs8")
 
 @onready var cargo_static_body_3d: StaticBody3D = $"../CargoStaticBody3D"
 
-@onready var label_2: Label = $CanvasLayer/Label2
+@onready var label_2: RichTextLabel = $CanvasLayer/Label2
 
 
 @onready var screen: Node3D = $head/Camera3D/screen

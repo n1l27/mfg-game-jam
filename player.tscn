@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://unbwhyfk52d3" path="res://Images/sprint.png" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://dq0j1dys2v1ec" path="res://Images/WallExpansion.png" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://c3u13od5j3g7h" path="res://Images/DoorRotationImage.png" id="4_hqtel"]
+[ext_resource type="FontFile" uid="uid://dce06wnlnxm56" path="res://fonts/Pixeled.ttf" id="5_sweqy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -154,12 +155,13 @@ offset_bottom = 47.943993
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.89830923, 0.90019715, 0.8952792, 1)
-theme_override_font_sizes/font_size = 70
+theme_override_fonts/font = ExtResource("5_sweqy")
+theme_override_font_sizes/font_size = 50
 text = "0$"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="CanvasLayer" unique_id=747136594]
+[node name="old_Label2" type="Label" parent="CanvasLayer" unique_id=747136594]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5
@@ -173,7 +175,28 @@ offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("5_sweqy")
 theme_override_font_sizes/font_size = 48
 text = "DRAGGING CARGO"
+
+[node name="Label2" type="RichTextLabel" parent="CanvasLayer" unique_id=991193289]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -312.5
+offset_top = -170.0
+offset_right = 312.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("5_sweqy")
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+text = "[wave]DRAGGING CARGO"
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="BoxDetection" to="." method="_on_box_detection_body_entered"]
