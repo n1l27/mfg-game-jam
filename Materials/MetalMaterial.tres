@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cn0jkq7e88hjy"]
+
+[ext_resource type="Texture2D" uid="uid://5ursbfhvja5i" path="res://Materials/metal_plate_02_diff_4k.jpg" id="1_bkkqi"]
+
+[resource]
+albedo_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+albedo_texture = ExtResource("1_bkkqi")
+uv1_scale = Vector3(0.055, 0.055, 0.055)
+uv1_triplanar = true
+texture_filter = 0

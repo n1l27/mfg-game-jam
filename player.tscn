@@ -209,6 +209,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Settings" type="Control" parent="CanvasLayer" unique_id=1517005443]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -303,7 +304,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Start" type="Control" parent="CanvasLayer" unique_id=1358761943]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -344,6 +344,47 @@ offset_bottom = 503.99997
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_2hs0m")
+
+[node name="Label" type="Label" parent="CanvasLayer/Start" unique_id=1161912104]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 433.0
+offset_top = 403.0
+offset_right = 682.0
+offset_bottom = 449.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7708395, 0.77083945, 0.77083945, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_sweqy")
+text = "CLICK TO START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Start/Label" unique_id=1198786476]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.5
+offset_top = -21.0
+offset_right = 126.5
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_sweqy")
+text = "CLICK TO START"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="BoxDetection" to="." method="_on_box_detection_body_entered"]
 [connection signal="drag_ended" from="CanvasLayer/Settings/MouseSensitivitySlider" to="." method="_on_mouse_sensitivity_slider_drag_ended"]
