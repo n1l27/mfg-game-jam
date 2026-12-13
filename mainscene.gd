@@ -15,6 +15,9 @@ extends Node3D
 
 @onready var cargo_area_3d_check: Area3D = $CargoArea3DCheck
 
+@onready var door_open: AudioStreamPlayer = $Door_Open
+
+@onready var money_sound: AudioStreamPlayer = $MoneySound
 
 var DoorOpen = true
 
@@ -27,6 +30,7 @@ const CARGO_2 = preload("uid://fhuxdm86gjqj")
 
 var Cargo_Boxes = [CARGO_1,CARGO_2]
 
+var selling = false
 
 func unloadplane():
 	for cargo in cargo_static_body_3d.get_children():
@@ -36,12 +40,18 @@ func unloadplane():
 				if cargo.global_position.z < 5:
 					cargo.queue_free()
 					GlobalScript.AddMoney(int(5))
+					selling = true
 					if cargo.is_in_group("heavy"):
 						GlobalScript.AddMoney(int(5))
+						
 					
-					
+	if selling == true:
+		selling = false
+		money_sound.play()
+	
 func reload_cargo():
-	for n in 15:
+	
+	for n in 10:
 		
 		var cargo = Cargo_Boxes[randi_range(0,1)].instantiate()
 		
@@ -49,11 +59,19 @@ func reload_cargo():
 		
 		cargo.global_position = Vector3(randi_range(-15, 15),2,randi_range(15, 50))
 		
+
 		#cargo.global_position = Vector3(randi_range(-15, 15),2,randi_range(13, 50))
 		if randi_range(1, 2) == 1:
 			cargo.global_rotation.y = 0
 		else:
 			cargo.global_rotation.y = deg_to_rad(90)
+			
+		
+		#for existing_cargo in cargo_static_body_3d.get_children():
+		#	if existing_cargo.is_in_group("cargo"):
+		#		if existing_cargo.global_position.distance_to(cargo.global_position) < 0.001:
+		#			print(existing_cargo.global_position.distance_to(cargo.global_position))
+		#			cargo.queue_free()
 	
 
 func _ready() -> void:
@@ -61,6 +79,7 @@ func _ready() -> void:
 
 
 func changeRotation():
+	door_open.play()
 	if DoorOpen == false:
 		unloadplane()
 		if cargo_static_body_3d.get_child_count() < 1:

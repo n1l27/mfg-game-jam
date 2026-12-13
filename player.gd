@@ -37,6 +37,10 @@ const EFFECT_BOX = preload("uid://btj25r1ijojs8")
 @onready var door_rotation_label: Label3D = $head/Camera3D/screen/DoorRotationImage/DoorRotationLabel
 
 
+@onready var settings: Control = $CanvasLayer/Settings
+
+@onready var sound_effect_1: AudioStreamPlayer = $SoundEffect1
+
 
 
 
@@ -81,13 +85,16 @@ func changetext():
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		settings.hide()
+		
 	elif event.is_action_pressed("ui_cancel"):
+		settings.show()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
-			head.rotate_y(-event.relative.x * 0.01)
-			cam.rotate_x(-event.relative.y * 0.01)
+			head.rotate_y(-event.relative.x * GlobalScript.MouseSensitivity)
+			cam.rotate_x(-event.relative.y * GlobalScript.MouseSensitivity)
 			
 			
 			
@@ -95,8 +102,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 var directionn = Vector3.ZERO
 
+@onready var mouse_sensitivity_slider: HSlider = $CanvasLayer/Settings/MouseSensitivitySlider
+@onready var label: Label = $CanvasLayer/Settings/MouseSensitivitySlider/Label
+
+var audio = AudioServer.get_bus_index("Master")
+@onready var volume_slider: HSlider = $CanvasLayer/Settings/VolumeSlider
 
 func _physics_process(delta: float) -> void:
+
+	
+	label.text = str("MOUSE SENSITIVITY:",mouse_sensitivity_slider.value)
+	GlobalScript.MouseSensitivity = mouse_sensitivity_slider.value
+	
+	AudioServer.set_bus_volume_db(audio, linear_to_db(volume_slider.value))
+	
+	
 	
 	t += delta
 	
@@ -189,6 +209,9 @@ func _physics_process(delta: float) -> void:
 		if CarryObject.size() > 0:
 			if carrying == true:
 				var cargo = CarryObject[0]
+				
+				sound_effect_1.play()
+				
 				cargo.reparent(cargo_static_body_3d)
 				
 				cargo.get_child(0).global_position = cargo.global_position
@@ -207,7 +230,7 @@ func _physics_process(delta: float) -> void:
 					
 					var effect = EFFECT_BOX.instantiate()
 					
-					
+					sound_effect_1.play()
 					
 					carrying = true
 					print("this is cargo") # godot documentation
@@ -236,7 +259,8 @@ func _physics_process(delta: float) -> void:
 					cargo_mesh.top_level = true
 					CarryObject.append(cargo)
 					label_2.show()
-						
+					
+					
 					
 					
 		
@@ -301,6 +325,8 @@ func _physics_process(delta: float) -> void:
 
 	
 	
+
+
 
 
 func _on_box_detection_body_entered(body: Node3D) -> void:

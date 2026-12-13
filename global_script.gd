@@ -12,6 +12,8 @@ var StorageUpgradeCost = 0
 var DoorRotation = 0.5
 var DoorRotationUpgradeCost = 5
 
+var MouseSensitivity = 0.01
+
 
 func AddMoney(amount):
 	money += amount

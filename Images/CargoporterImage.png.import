@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdqnqu3jg1cyl"
-path.s3tc="res://.godot/imported/grass_ground_diff_4k.jpg-31af9b50ec7603109caa9794b383d260.s3tc.ctex"
+uid="uid://dvyl8cxjbhha3"
+path="res://.godot/imported/CargoporterImage.png-9bcfb5bcf68a1cb448911aaa96e4f46a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://Materials/grass_ground_diff_4k.jpg"
-dest_files=["res://.godot/imported/grass_ground_diff_4k.jpg-31af9b50ec7603109caa9794b383d260.s3tc.ctex"]
+source_file="res://Images/CargoporterImage.png"
+dest_files=["res://.godot/imported/CargoporterImage.png-9bcfb5bcf68a1cb448911aaa96e4f46a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

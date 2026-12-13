@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://cbj30doao5qi6"]
 
 [ext_resource type="Script" uid="uid://c4lhid383ssxn" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="AudioStream" uid="uid://c74c05bppnuhw" path="res://sounds/SoundEffect1.mp3" id="2_b26j0"]
 [ext_resource type="Texture2D" uid="uid://unbwhyfk52d3" path="res://Images/sprint.png" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://dq0j1dys2v1ec" path="res://Images/WallExpansion.png" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://c3u13od5j3g7h" path="res://Images/DoorRotationImage.png" id="4_hqtel"]
 [ext_resource type="FontFile" uid="uid://dce06wnlnxm56" path="res://fonts/Pixeled.ttf" id="5_sweqy"]
+[ext_resource type="Texture2D" uid="uid://5ursbfhvja5i" path="res://Materials/metal_plate_02_diff_4k.jpg" id="6_2hs0m"]
+[ext_resource type="Script" uid="uid://ca648si20gnyo" path="res://start.gd" id="6_dw050"]
+[ext_resource type="Texture2D" uid="uid://dvyl8cxjbhha3" path="res://Images/CargoporterImage.png" id="7_1jxqw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -42,10 +46,15 @@ radial_segments = 56
 [node name="player" type="CharacterBody3D" unique_id=1127845495]
 script = ExtResource("1_4flbx")
 
+[node name="SoundEffect1" type="AudioStreamPlayer" parent="." unique_id=835915007]
+stream = ExtResource("2_b26j0")
+pitch_scale = 0.5
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1325675468]
 shape = SubResource("CapsuleShape3D_xrivr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1041059086]
+visible = false
 mesh = SubResource("CapsuleMesh_xrivr")
 
 [node name="CameraNode" type="Node3D" parent="." unique_id=1807812457]
@@ -199,4 +208,142 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Settings" type="Control" parent="CanvasLayer" unique_id=1517005443]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Settings" unique_id=1737870182]
+visible = false
+layout_mode = 0
+offset_left = -728.0
+offset_top = -374.0
+offset_right = 721.0
+offset_bottom = 425.0
+
+[node name="MouseSensitivitySlider" type="HSlider" parent="CanvasLayer/Settings" unique_id=243855952]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -116.0
+offset_right = 77.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 0.05
+step = 0.001
+value = 0.01
+
+[node name="Label" type="Label" parent="CanvasLayer/Settings/MouseSensitivitySlider" unique_id=1508507249]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.5
+offset_top = -63.0
+offset_right = 125.5
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_sweqy")
+text = "MOUSE SENSITIVITY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="CanvasLayer/Settings" unique_id=1676031736]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = 20.0
+offset_right = 77.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 2.0
+step = 0.001
+value = 2.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Settings/VolumeSlider" unique_id=1051647200]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.5
+offset_top = -63.0
+offset_right = 125.5
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_sweqy")
+text = "VOLUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Control" parent="CanvasLayer" unique_id=1358761943]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_dw050")
+
+[node name="CargoporterLogo" type="TextureRect" parent="CanvasLayer/Start" unique_id=434901080]
+z_index = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 14.225
+anchor_top = 8.075
+anchor_right = 14.225
+anchor_bottom = 8.075
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(200, 100)
+texture = ExtResource("7_1jxqw")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Start" unique_id=1044262850]
+z_index = 1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 13.900001
+anchor_top = 8.025001
+anchor_right = 13.900001
+anchor_bottom = 8.025001
+offset_left = -718.0
+offset_top = -496.00003
+offset_right = 782.0
+offset_bottom = 503.99997
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_2hs0m")
+
 [connection signal="body_entered" from="BoxDetection" to="." method="_on_box_detection_body_entered"]
+[connection signal="drag_ended" from="CanvasLayer/Settings/MouseSensitivitySlider" to="." method="_on_mouse_sensitivity_slider_drag_ended"]
